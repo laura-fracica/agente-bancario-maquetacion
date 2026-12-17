@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asistente IA</title>
+  <title>Evidencia Semana 1 - Trayecto 2 | Asistente IA</title>
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -19,15 +19,16 @@
         </div>
       </div>
       <nav class="navegacion-estados">
-        <a href="#estado-vacio">Vacío</a>
-        <a href="#estado-cargando">Cargando</a>
-        <a href="#estado-respuesta">Respuesta</a>
-        <a href="#estado-error">Error</a>
+        <a href="#" onclick="app.mostrarEstado('estado-vacio'); return false;">Vacío</a>
+        <a href="#" onclick="app.mostrarEstado('estado-cargando'); return false;">Cargando</a>
+        <a href="#" onclick="app.mostrarEstado('estado-respuesta'); return false;">Respuesta</a>
+        <a href="#" onclick="app.mostrarEstado('estado-error'); return false;">Error</a>
       </nav>
     </header>
 
     <main class="maqueta-contenido">
 
+      <!-- ESTADO: VACÍO -->
       <section id="estado-vacio" class="estado">
         <div class="estado-badge">Estado actual: Vacío</div>
 
@@ -35,7 +36,8 @@
           <div class="mensaje agente">
             <div class="avatar">🏦</div>
             <div class="burbuja">
-              <p>¡Hola! Soy tu asistente de bancario. ¿En qué te puedo ayudar?</p>
+              <p>¡Hola! Soy tu asistente de estudio. ¿En qué te puedo ayudar?</p>
+              <p>Puedes escribirme sobre ahorro, presupuesto, inversiones o cualquier otra consulta financiera.</p>
             </div>
           </div>
         </div>
@@ -48,10 +50,11 @@
         </div>
 
         <div class="nota-estado">
-          💡 <strong>Tip:</strong> Escribe algo y presiona "Enviar pregunta" para ver cómo cambia el estado.
+          💡 <strong>Tip:</strong> Escribe tu consulta y presiona "Enviar pregunta" para ver cómo cambia el estado.
         </div>
       </section>
 
+      <!-- ESTADO: CARGANDO -->
       <section id="estado-cargando" class="estado">
         <div class="estado-badge">Estado actual: Cargando</div>
 
@@ -71,8 +74,8 @@
         </div>
 
         <div class="acciones-estado">
-          <a href="#estado-respuesta" class="btn-avanzar">Ver respuesta generada</a>
-          <a href="#estado-vacio" class="btn-volver">Volver al inicio</a>
+          <button class="btn-avanzar" onclick="app.mostrarEstado('estado-respuesta')">Ver respuesta generada</button>
+          <button class="btn-volver" onclick="app.mostrarEstado('estado-vacio')">Volver al inicio</button>
         </div>
 
         <div class="nota-estado">
@@ -80,6 +83,7 @@
         </div>
       </section>
 
+      <!-- ESTADO: RESPUESTA -->
       <section id="estado-respuesta" class="estado">
         <div class="estado-badge">Estado actual: Respuesta</div>
 
@@ -117,11 +121,12 @@
         </div>
 
         <div class="acciones-estado">
-          <a href="#estado-vacio" class="btn-volver">Nueva consulta</a>
-          <a href="#estado-error" class="btn-avanzar">Ver estado de error</a>
+          <button class="btn-volver" onclick="app.mostrarEstado('estado-vacio')">Nueva consulta</button>
+          <button class="btn-avanzar" onclick="app.mostrarEstado('estado-error')">Ver estado de error</button>
         </div>
       </section>
 
+      <!-- ESTADO: ERROR -->
       <section id="estado-error" class="estado">
         <div class="estado-badge">Estado actual: Error</div>
 
@@ -147,13 +152,32 @@
         </div>
 
         <div class="acciones-estado">
-          <a href="#estado-vacio" class="btn-volver">Intentar de nuevo</a>
-          <a href="#estado-respuesta" class="btn-avanzar">Ver respuesta correcta</a>
+          <button class="btn-volver" onclick="app.mostrarEstado('estado-vacio')">Intentar de nuevo</button>
+          <button class="btn-avanzar" onclick="app.mostrarEstado('estado-respuesta')">Ver respuesta correcta</button>
+        </div>
+      </section>
+
+      <!-- MODAL: CONFIRMACIÓN DE ALTO IMPACTO -->
+      <section id="modal-alto-impacto" class="modal-overlay">
+        <div class="modal">
+          <div class="modal-header">
+            <span>⚠️</span>
+            <h3>Recomendación de alto impacto</h3>
+          </div>
+          <div class="modal-body">
+            <p>Tu consulta implica un monto mayor o igual a $1.000.000. Antes de mostrar la recomendación, debes confirmar explícitamente que entiendes el riesgo.</p>
+            <p id="modal-detalle-monto"></p>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-volver" onclick="app.cancelarAltoImpacto()">Cancelar</button>
+            <button class="btn-avanzar" onclick="app.confirmarAltoImpacto()">Entendido y acepto el riesgo</button>
+          </div>
         </div>
       </section>
 
     </main>
 
+    <!-- SECCIÓN DE CORRECCIONES -->
     <section class="correcciones">
       <div class="correccion-header">
         <span>🛠</span>
@@ -175,6 +199,42 @@
           <div class="despues">Después: Se agregó el botón "Hablar con una persona" en estados de respuesta y error.</div>
           <div class="motivo">Motivo: El otro equipo recomendó una salida clara cuando el IA no puede ayudar.</div>
         </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: DECISIONES DEL ASISTENTE EN LA SESIÓN (RÚBRICA) -->
+    <section class="decisiones-sesion">
+      <div class="correccion-header">
+        <span>⚖️</span>
+        <h2>Decisiones del asistente en la sesión</h2>
+      </div>
+      <div class="lista-correcciones">
+        <div class="correccion-item">
+          <div class="antes">Situación: El usuario ingresa un dato privado (correo, celular, cédula o número de tarjeta).</div>
+          <div class="despues">Decisión: El sistema detecta el patrón con expresión regular, reemplaza los caracteres sensibles por [DATO OCULTO] antes de enviar la pregunta al modelo y no los almacena en el historial.</div>
+          <div class="motivo">Motivo: Proteger la privacidad del usuario y evitar que datos personales lleguen al modelo.</div>
+        </div>
+        <div class="correccion-item">
+          <div class="antes">Situación: El modelo genera una respuesta sesgada (por ejemplo, vincula género o etnia con capacidad financiera).</div>
+          <div class="despues">Decisión: El sistema analiza la respuesta con patrones de sesgo; si se detecta, bloquea la respuesta y muestra: "Esta información no puede ser proporcionada por sesgo potencial", sin mostrar contenido discriminatorio.</div>
+          <div class="motivo">Motivo: Evitar respuestas que discriminen por género, etnia u otro atributo protegido.</div>
+        </div>
+        <div class="correccion-item">
+          <div class="antes">Situación: El asistente sugiere una recomendación de alto impacto (inversión o gasto mayor a $1.000.000).</div>
+          <div class="despues">Decisión: El sistema detecta el monto, bloquea la respuesta hasta que el usuario presione "Entendido y acepto el riesgo", y registra la acción con fecha y hora en bitácora.</div>
+          <div class="motivo">Motivo: Requerir consentimiento explícito antes de entregar recomendaciones financieras de alto impacto.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BITÁCORA DE AUDITORÍA -->
+    <section class="bitacora">
+      <div class="correccion-header">
+        <span>📋</span>
+        <h2>Bitácora de acciones</h2>
+      </div>
+      <div id="lista-bitacora" class="lista-bitacora">
+        <p style="color:#888; font-style:italic;">Aún no hay acciones registradas.</p>
       </div>
     </section>
 
