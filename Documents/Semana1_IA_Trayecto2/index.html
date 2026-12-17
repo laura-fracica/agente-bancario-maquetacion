@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente IA</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="maqueta">
+    <header class="maqueta-header">
+      <div class="logo">
+        <span>🌸</span>
+        <div class="logo-texto">
+          <div class="nombre">Asistente Estudio IA</div>
+          <div class="sub">Trayecto 2 · Semana 1</div>
+        </div>
+      </div>
+      <nav class="navegacion-estados">
+        <a href="#estado-vacio">Vacío</a>
+        <a href="#estado-cargando">Cargando</a>
+        <a href="#estado-respuesta">Respuesta</a>
+        <a href="#estado-error">Error</a>
+      </nav>
+    </header>
+
+    <main class="maqueta-contenido">
+
+      <section id="estado-vacio" class="estado">
+        <div class="estado-badge">Estado actual: Vacío</div>
+
+        <div class="chat-area" id="chat-area-vacio">
+          <div class="mensaje agente">
+            <div class="avatar">🏦</div>
+            <div class="burbuja">
+              <p>¡Hola! Soy tu asistente de bancario. ¿En qué te puedo ayudar?</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <form id="form-vacio">
+            <input type="text" id="input-vacio" placeholder="Escribe tu pregunta aquí..." required>
+            <button type="submit">Enviar pregunta</button>
+          </form>
+        </div>
+
+        <div class="nota-estado">
+          💡 <strong>Tip:</strong> Escribe algo y presiona "Enviar pregunta" para ver cómo cambia el estado.
+        </div>
+      </section>
+
+      <section id="estado-cargando" class="estado">
+        <div class="estado-badge">Estado actual: Cargando</div>
+
+        <div class="chat-area" id="chat-area-cargando">
+          <div class="mensaje usuario">
+            <div class="burbuja" id="pregunta-cargando"></div>
+          </div>
+          <div class="mensaje agente cargando">
+            <div class="avatar">🏦</div>
+            <div class="burbuja">
+              <div class="puntos">
+                <span></span><span></span><span></span>
+              </div>
+              <span>El asistente está pensando...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="acciones-estado">
+          <a href="#estado-respuesta" class="btn-avanzar">Ver respuesta generada</a>
+          <a href="#estado-vacio" class="btn-volver">Volver al inicio</a>
+        </div>
+
+        <div class="nota-estado">
+          ⏳ En este estado el asistente está procesando tu consulta.
+        </div>
+      </section>
+
+      <section id="estado-respuesta" class="estado">
+        <div class="estado-badge">Estado actual: Respuesta</div>
+
+        <div class="chat-area" id="chat-area-respuesta">
+          <div class="mensaje usuario">
+            <div class="burbuja" id="pregunta-respuesta"></div>
+          </div>
+
+          <div class="mensaje agente">
+            <div class="avatar">🏦</div>
+            <div class="burbuja respuesta-contenido">
+              <p id="texto-respuesta"></p>
+              <div class="fuente">
+                <span>📎 Fuente:</span>
+                <span id="fuente-respuesta"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mensaje agente error-honesto">
+            <div class="avatar">⚠️</div>
+            <div class="burbuja burbuja-error">
+              <p id="texto-error-honesto"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="aviso-limites">
+          <strong>⚠ Límite del asistente:</strong> Esta herramienta ofrece sugerencias generales de ahorro, pero no debe reemplazar el asesoramiento financiero personalizado ni conocer tus datos bancarios privados.
+        </div>
+
+        <div class="salida-persona">
+          <button class="btn-persona" type="button">💬 Hablar con una persona</button>
+          <p class="subtexto">Si necesitas ayuda real con tu cuenta, un asesor humano puede revisar tu caso.</p>
+        </div>
+
+        <div class="acciones-estado">
+          <a href="#estado-vacio" class="btn-volver">Nueva consulta</a>
+          <a href="#estado-error" class="btn-avanzar">Ver estado de error</a>
+        </div>
+      </section>
+
+      <section id="estado-error" class="estado">
+        <div class="estado-badge">Estado actual: Error</div>
+
+        <div class="chat-area">
+          <div class="mensaje usuario">
+            <div class="burbuja">¿Cuánto debo ahorrar para mi viaje?</div>
+          </div>
+          <div class="mensaje agente error-estado">
+            <div class="avatar">❌</div>
+            <div class="burbuja burbuja-error">
+              <p>Lo ocurrido: No pude conectar con la base de conocimientos en este momento. Intenta de nuevo más tarde o contacta a soporte.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="aviso-limites">
+          <strong>⚠ Límite del asistente:</strong> Cuando ocurre un error, el sistema no inventa datos. Te avisa honestamente que no pudo responder.
+        </div>
+
+        <div class="salida-persona">
+          <button class="btn-persona" type="button">💬 Hablar con una persona</button>
+          <p class="subtexto">Si el error persiste, un agente humano puede atenderte directamente.</p>
+        </div>
+
+        <div class="acciones-estado">
+          <a href="#estado-vacio" class="btn-volver">Intentar de nuevo</a>
+          <a href="#estado-respuesta" class="btn-avanzar">Ver respuesta correcta</a>
+        </div>
+      </section>
+
+    </main>
+
+    <section class="correcciones">
+      <div class="correccion-header">
+        <span>🛠</span>
+        <h2>¿Qué corregimos tras probar con otro equipo?</h2>
+      </div>
+      <div class="lista-correcciones">
+        <div class="correccion-item">
+          <div class="antes">Antes: El asistente decía "Yo sé todo sobre finanzas".</div>
+          <div class="despues">Después: Ahora dice "Puedo ayudarte con sugerencias generales de ahorro, pero no conozco tu situación personal".</div>
+          <div class="motivo">Motivo: El otro equipo señaló que prometía demasiado y generaba expectativas falsas.</div>
+        </div>
+        <div class="correccion-item">
+          <div class="antes">Antes: El aviso de límites estaba oculto en el pie de página.</div>
+          <div class="despues">Después: El aviso de límites aparece visible, justo debajo de cada respuesta.</div>
+          <div class="motivo">Motivo: Los usuarios no leían el aviso si estaba al final de la pantalla.</div>
+        </div>
+        <div class="correccion-item">
+          <div class="antes">Antes: No había opción de hablar con una persona tras un error.</div>
+          <div class="despues">Después: Se agregó el botón "Hablar con una persona" en estados de respuesta y error.</div>
+          <div class="motivo">Motivo: El otro equipo recomendó una salida clara cuando el IA no puede ayudar.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
